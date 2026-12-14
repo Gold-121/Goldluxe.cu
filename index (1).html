@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Gold Luxe | High Fine Jewellery & Bespoke Gold</title>
+    <meta name="description" content="Discover hand-crafted 18K, 22K and 24K gold fine jewellery. Royal craftsmanship, certified purity, and luxury bespoke gold designs.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#FDF8E2',
+                            200: '#F9ECB4',
+                            300: '#F4DC81',
+                            400: '#E2C154',
+                            500: '#D4AF37',
+                            600: '#AA8825',
+                            700: '#836519',
+                            800: '#5C440F',
+                            900: '#3D2A07'
+                        },
+                        onyx: {
+                            800: '#1C1B1A',
+                            900: '#121110',
+                            950: '#0A0A09'
+                        },
+                        ivory: {
+                            50: '#FCFBF9',
+                            100: '#F7F5F0',
+                            200: '#EFECE4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        display: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous"></script>
+
+    <!-- EmailJS SDK Integration -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("_TzHnogE3GeM5FAyC");
+        })();
+    </script>
+
+    <!-- Main Application Script (ES Module) -->
+    <script type="module" src="script.js"></script>
+</head>
+<body class="bg-onyx-950 text-ivory-100 font-sans antialiased flex flex-col min-h-screen overflow-x-hidden w-full">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-onyx-950 via-gold-900 to-onyx-950 border-b border-gold-500/20 py-2 px-4 text-center text-[11px] sm:text-xs tracking-widest uppercase text-gold-300 flex justify-between items-center z-50">
+        <div class="mx-auto md:mx-0 font-medium">
+            ✨ Complimentary Insured Express Courier on Orders Over $2,500
+        </div>
+        <div class="hidden md:flex items-center space-x-3 text-[11px]">
+            <span id="fb-connection-badge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-300">
+                <i class="fa-solid fa-cloud text-[9px] mr-1"></i> Connected
+            </span>
+            <a href="#track" onclick="showView('track-view')" class="hover:text-white transition-colors"><i class="fa-solid fa-location-dot mr-1"></i> Track Order</a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-onyx-900/95 backdrop-blur-md border-b border-gold-500/15 transition-all w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-gold-300 hover:text-gold-100 p-2 text-lg sm:text-xl focus:outline-none shrink-0" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#" onclick="showView('home-view')" class="flex flex-col items-center group min-w-0">
+                <span id="brand-title-heading" class="font-serif text-lg sm:text-2xl md:text-3xl tracking-[0.18em] sm:tracking-[0.25em] text-gold-400 group-hover:text-gold-200 transition-colors uppercase font-medium truncate">GOLD LUXE</span>
+                <span class="text-[8px] sm:text-[9px] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-stone-400 font-light -mt-0.5 sm:-mt-1">Haute Joaillerie</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-xs uppercase tracking-[0.2em] font-medium text-stone-300">
+                <a href="#" onclick="showView('home-view')" class="hover:text-gold-400 transition-colors py-1">Home</a>
+                <a href="#shop" onclick="showView('shop-view'); filterCategory('All')" class="hover:text-gold-400 transition-colors py-1">All Collections</a>
+                <a href="#rings" onclick="showView('shop-view'); filterCategory('Rings')" class="hover:text-gold-400 transition-colors py-1">Rings</a>
+                <a href="#necklaces" onclick="showView('shop-view'); filterCategory('Necklaces')" class="hover:text-gold-400 transition-colors py-1">Necklaces</a>
+                <a href="#bracelets" onclick="showView('shop-view'); filterCategory('Bracelets')" class="hover:text-gold-400 transition-colors py-1">Bracelets</a>
+                <a href="#track" onclick="showView('track-view')" class="hover:text-gold-400 transition-colors py-1">Track Order</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+                <button onclick="openAuthModal()" id="nav-auth-btn" class="text-[11px] sm:text-xs uppercase tracking-wider text-gold-300 hover:text-gold-100 border border-gold-500/40 px-2.5 sm:px-3 py-1.5 rounded transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-user mr-1"></i> Login
+                </button>
+                <button onclick="openCartDrawer()" class="relative p-2 text-gold-400 hover:text-gold-200 transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-lg sm:text-xl"></i>
+                    <span id="cart-badge-count" class="absolute -top-0.5 -right-0.5 bg-gold-500 text-onyx-950 font-bold text-[10px] w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border border-onyx-900 shadow-lg">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Menu -->
+        <div id="mobile-nav-menu" class="hidden lg:hidden bg-onyx-900 border-b border-gold-500/20 px-4 py-4 space-y-2 text-xs uppercase tracking-[0.2em] text-stone-300">
+            <a href="#" onclick="showView('home-view'); toggleMobileMenu()" class="block py-2 border-b border-onyx-800 hover:text-gold-400">Home</a>
+            <a href="#shop" onclick="showView('shop-view'); filterCategory('All'); toggleMobileMenu()" class="block py-2 border-b border-onyx-800 hover:text-gold-400">All Collections</a>
+            <a href="#rings" onclick="showView('shop-view'); filterCategory('Rings'); toggleMobileMenu()" class="block py-2 border-b border-onyx-800 hover:text-gold-400">Rings</a>
+            <a href="#necklaces" onclick="showView('shop-view'); filterCategory('Necklaces'); toggleMobileMenu()" class="block py-2 border-b border-onyx-800 hover:text-gold-400">Necklaces</a>
+            <a href="#bracelets" onclick="showView('shop-view'); filterCategory('Bracelets'); toggleMobileMenu()" class="block py-2 border-b border-onyx-800 hover:text-gold-400">Bracelets</a>
+            <a href="#track" onclick="showView('track-view'); toggleMobileMenu()" class="block py-2 hover:text-gold-400">Track Order</a>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main id="main-content" class="flex-grow w-full">
+
+        <!-- HOME VIEW -->
+        <section id="home-view" class="view-section">
+            <div class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center justify-center bg-onyx-900 overflow-hidden border-b border-gold-500/20">
+                <div class="absolute inset-0 z-0 opacity-40">
+                    <img id="hero-bg-img" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=80" alt="Banner" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-onyx-950 via-onyx-950/60 to-transparent"></div>
+                </div>
+
+                <div class="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 py-16 sm:py-20">
+                    <span class="inline-block text-gold-400 text-xs sm:text-sm uppercase tracking-[0.3em] sm:tracking-[0.4em] mb-4 font-semibold">Handcrafted Perfection</span>
+                    <h1 class="font-serif text-3xl sm:text-5xl md:text-7xl font-light text-ivory-50 tracking-wide mb-6 leading-tight">
+                        Timeless Elegance in Pure Gold
+                    </h1>
+                    <p class="text-stone-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-8 sm:mb-10">
+                        Explore our royal signature collection of hallmarked solid gold pieces, hand-carved by master artisans.
+                    </p>
+                    <div class="flex flex-col items-center justify-center gap-3">
+                        <button onclick="showView('shop-view')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-onyx-950 font-semibold uppercase text-xs tracking-[0.25em] rounded shadow-lg transition-all">
+                            Explore Collections
+                        </button>
+                        <button id="hero-auth-or-orders-btn" onclick="openAuthModal()" class="w-1/2 sm:w-1/3 px-4 py-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-onyx-950 font-semibold uppercase text-[10px] tracking-[0.2em] rounded shadow-md transition-all">
+                            <i class="fa-solid fa-user-lock mr-1"></i> Login / Sign up
+                        </button>
+                        <a id="hero-cs-btn" href="https://m.me/goldluxejewellery" target="_blank" rel="noopener noreferrer" class="w-1/2 sm:w-1/3 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold uppercase text-[10px] tracking-[0.2em] rounded shadow-md transition-all flex items-center justify-center space-x-1">
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                            <span>Contact Customer Service</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="text-center mb-12 sm:mb-16">
+                    <span class="text-gold-400 text-xs uppercase tracking-[0.3em] font-semibold">Handpicked Highlights</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-ivory-50 font-light mt-2">Signature Masterpieces</h2>
+                    <div class="w-16 h-0.5 bg-gold-500/50 mx-auto mt-4"></div>
+                </div>
+                <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+            </div>
+        </section>
+
+        <!-- CATALOG VIEW -->
+        <section id="shop-view" class="view-section hidden py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="mb-8 sm:mb-10 text-center">
+                <h1 class="font-serif text-3xl sm:text-5xl text-gold-300 font-light mb-3">Curated Jewellery Catalogue</h1>
+                <p class="text-xs sm:text-sm text-stone-400 tracking-wider uppercase">Filter by category, gold purity, and size variants</p>
+            </div>
+            <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        </section>
+
+        <!-- PDP VIEW -->
+        <section id="product-detail-view" class="view-section hidden py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <button onclick="showView('shop-view')" class="text-xs uppercase tracking-widest text-gold-400 hover:text-gold-200 mb-6 sm:mb-8 inline-flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Return to Catalogue
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 bg-onyx-900 border border-gold-500/20 rounded-xl p-5 sm:p-10">
+                <div class="aspect-square bg-onyx-950 rounded-lg overflow-hidden border border-onyx-800">
+                    <img id="pdp-main-image" src="" alt="Jewellery Item" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span id="pdp-category-badge" class="text-gold-400 text-xs uppercase tracking-[0.25em] font-semibold">Fine Gold</span>
+                        <h1 id="pdp-title" class="font-serif text-2xl sm:text-4xl text-ivory-50 mt-2 font-light">Title</h1>
+                        <div class="flex flex-wrap items-baseline gap-3 mt-4 pb-6 border-b border-onyx-800">
+                            <span id="pdp-price" class="text-2xl sm:text-3xl font-serif text-gold-300 font-medium">$0.00</span>
+                            <span id="pdp-sku" class="text-xs text-stone-500 font-mono">SKU: GL-000</span>
+                        </div>
+                        <p id="pdp-desc" class="text-stone-300 text-sm font-light leading-relaxed my-5"></p>
+                        <div class="bg-onyx-950 p-4 rounded border border-onyx-800 space-y-4 my-5">
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <span class="text-stone-500 uppercase block mb-1">Gold Karat</span>
+                                    <strong id="pdp-karat-spec" class="text-gold-400 text-sm">24K</strong>
+                                </div>
+                                <div>
+                                    <span class="text-stone-500 uppercase block mb-1">Gram Weight</span>
+                                    <strong id="pdp-weight-spec" class="text-gold-400 text-sm">0g</strong>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-onyx-800">
+                                <label class="block text-xs uppercase tracking-wider text-stone-400 mb-2">Select Size & Variant</label>
+                                <select id="pdp-size-select" onchange="onPDPSizeChange()" class="w-full bg-onyx-900 border border-gold-500/30 rounded px-3 py-2 text-sm text-ivory-100 focus:outline-none"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="addCurrentPDPToCart()" class="w-full py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-onyx-950 font-bold uppercase text-xs tracking-[0.25em] rounded shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Add to Bag</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHECKOUT VIEW -->
+        <section id="checkout-view" class="view-section hidden py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <h1 class="font-serif text-3xl sm:text-4xl text-gold-300 font-light mb-8 text-center">Checkout & Reservation</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 bg-onyx-900 border border-gold-500/20 rounded-xl p-5 sm:p-6 space-y-6">
+                    <h2 class="font-serif text-xl text-ivory-100 border-b border-onyx-800 pb-3">Client Information & Shipping Address</h2>
+                    <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-stone-400 mb-1">Full Name *</label>
+                            <input type="text" id="cust-full-name" required class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stone-400 mb-1">Shipping Address *</label>
+                            <textarea id="cust-address" required rows="3" class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stone-400 mb-1">Phone Number *</label>
+                            <input type="tel" id="cust-phone" required class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-stone-400 mb-1">Email Address *</label>
+                            <input type="email" id="cust-email" required class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100">
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold-500 to-gold-600 text-onyx-950 font-bold uppercase text-xs tracking-[0.15em] rounded shadow-xl">
+                            Confirm Order & Request Payment Details
+                        </button>
+                    </form>
+                </div>
+                <div class="lg:col-span-5 bg-onyx-900 border border-gold-500/20 rounded-xl p-5 sm:p-6 space-y-4">
+                    <h2 class="font-serif text-xl text-ivory-100 border-b border-onyx-800 pb-3">Order Summary</h2>
+                    <div id="checkout-summary-items" class="space-y-3 max-h-80 overflow-y-auto"></div>
+                    <div class="border-t border-onyx-800 pt-4 space-y-2 text-xs">
+                        <div class="flex justify-between text-stone-400"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+                        <div class="flex justify-between text-stone-400"><span>Insured Courier</span><span class="text-emerald-400">FREE</span></div>
+                        <div class="flex justify-between text-base font-serif text-gold-300 pt-2 border-t border-onyx-800">
+                            <span>Total Payable</span><span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIRMATION VIEW -->
+        <section id="confirmation-view" class="view-section hidden py-14 sm:py-16 px-4 max-w-3xl mx-auto text-center">
+            <div class="bg-onyx-900 border border-gold-500/30 rounded-xl p-6 sm:p-12 space-y-6">
+                <div class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center mx-auto text-gold-400 text-3xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-4xl text-gold-300">Order Successfully Created</h1>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="text-xs uppercase tracking-widest text-stone-400">Reference Number:</span>
+                    <strong id="confirmed-order-id" class="text-gold-300 font-mono text-base"></strong>
+                    <button onclick="copyConfirmedOrderId()" class="ml-2 px-3 py-1 bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/30 rounded text-xs flex items-center space-x-1.5 transition-colors">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-btn-text">Copy Order Number</span>
+                    </button>
+                </div>
+                <div class="bg-onyx-950 p-5 sm:p-6 rounded-lg border border-gold-500/20 text-left space-y-4">
+                    <h3 class="font-serif text-gold-400 text-lg border-b border-onyx-800 pb-2">Next Steps for Payment</h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        To guarantee stock allocation, please copy your order number and contact our customer support via Messenger. Confirmation details sent to your registered email.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <button onclick="copyConfirmedOrderId()" class="w-full py-3.5 bg-onyx-900 hover:bg-onyx-800 text-gold-300 border border-gold-500/40 font-bold uppercase text-xs tracking-wider rounded shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Order Number</span>
+                        </button>
+                        <a id="cs-messenger-link" href="https://m.me/goldluxejewellery" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold uppercase text-xs tracking-wider rounded shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-facebook-messenger text-lg"></i>
+                            <span>Contact Customer Service</span>
+                        </a>
+                    </div>
+                </div>
+                <button onclick="showView('home-view')" class="text-xs uppercase tracking-widest text-stone-400 hover:text-gold-400 underline">Return Home</button>
+            </div>
+        </section>
+
+        <!-- ACCOUNT PROFILE / ORDERS VIEW -->
+        <section id="account-view" class="view-section hidden py-10 sm:py-12 px-4 max-w-4xl mx-auto space-y-8">
+            <div class="bg-onyx-900 border border-gold-500/20 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h1 class="font-serif text-2xl text-gold-300">Client Account Dashboard</h1>
+                    <p id="account-user-email" class="text-xs text-stone-400 mt-1"></p>
+                </div>
+                <button onclick="logoutCustomer()" class="px-4 py-2 bg-red-500/20 text-red-300 border border-red-500/30 rounded text-xs">Log Out</button>
+            </div>
+            <div class="bg-onyx-900 border border-gold-500/20 rounded-xl p-5 sm:p-6 space-y-4">
+                <h2 class="font-serif text-xl text-ivory-100 border-b border-onyx-800 pb-2">Your Order History</h2>
+                <div id="account-orders-list" class="space-y-4">
+                    <p class="text-xs text-stone-400">Loading your orders...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACK ORDER VIEW -->
+        <section id="track-view" class="view-section hidden py-10 sm:py-12 px-4 max-w-3xl mx-auto">
+            <div class="bg-onyx-900 border border-gold-500/20 rounded-xl p-6 sm:p-8 space-y-6 text-center">
+                <h1 class="font-serif text-2xl sm:text-3xl text-gold-300">Track Your Luxury Order</h1>
+                <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="text" id="track-order-input" placeholder="e.g. GL-94021" class="flex-grow bg-onyx-950 border border-onyx-800 rounded px-4 py-2.5 text-sm text-ivory-100">
+                    <button onclick="lookupOrderTracker()" class="px-6 py-2.5 bg-gold-500 text-onyx-950 font-bold uppercase text-xs rounded">Search</button>
+                </div>
+                <div id="tracker-result-box" class="hidden text-left bg-onyx-950 p-5 sm:p-6 rounded-lg border border-onyx-800 space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SHOPPING BAG DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+            <div class="w-screen max-w-md bg-onyx-900 border-l border-gold-500/20 p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-onyx-800">
+                        <h2 class="font-serif text-xl text-gold-300">Shopping Bag</h2>
+                        <button onclick="closeCartDrawer()" class="text-stone-400 hover:text-white p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    </div>
+                    <div id="cart-drawer-items" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto"></div>
+                </div>
+                <div class="border-t border-onyx-800 pt-4 space-y-3">
+                    <div class="flex justify-between text-base font-serif text-gold-300">
+                        <span>Subtotal</span><span id="cart-drawer-subtotal">$0.00</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button onclick="closeCartDrawer(); showView('shop-view')" class="w-full py-3 border border-gold-500/50 text-gold-300 uppercase text-[11px] rounded">Add More</button>
+                        <button onclick="closeCartDrawer(); prepareCheckoutView()" class="w-full py-3 bg-gold-500 text-onyx-950 font-bold uppercase text-[11px] rounded">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN / REGISTER MODAL -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-onyx-900 border border-gold-500/30 w-full max-w-md rounded-xl p-6 relative space-y-6">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 id="auth-modal-title" class="font-serif text-2xl text-gold-300">Customer Login</h3>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-stone-400 mb-1">Email Address *</label>
+                    <input type="email" id="auth-email" required class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100">
+                </div>
+                <div>
+                    <label class="block text-stone-400 mb-1">Password *</label>
+                    <input type="password" id="auth-password" required class="w-full bg-onyx-950 border border-onyx-800 rounded px-3 py-2 text-sm text-ivory-100">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 bg-gold-500 text-onyx-950 font-bold uppercase tracking-wider rounded">Log In</button>
+                <div class="text-center pt-2">
+                    <button type="button" onclick="toggleAuthMode()" id="auth-switch-mode-txt" class="text-stone-400 hover:text-gold-300 underline">Need an account? Register here</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-onyx-950 border-t border-gold-500/20 text-stone-400 py-10 sm:py-12 px-4 text-xs mt-auto w-full">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+            <div>
+                <span id="footer-brand-title" class="font-serif text-xl tracking-widest text-gold-400 uppercase block mb-2">GOLD LUXE</span>
+                <p class="font-light">Certified hallmarked gold fine jewellery.</p>
+            </div>
+            <div>
+                <h4 class="font-serif text-gold-300 uppercase text-sm mb-3">Customer Service</h4>
+                <p id="footer-cs-email">Inquiries: cs@goldluxe.com</p>
+                <a id="footer-cs-link" href="https://m.me/goldluxejewellery" target="_blank" rel="noopener noreferrer" class="text-gold-400 underline mt-1 inline-block">Messenger Support</a>
+            </div>
+            <div>
+                <h4 class="font-serif text-gold-300 uppercase text-sm mb-3">Guarantees</h4>
+                <p>✓ 100% Purity Hallmarking</p>
+                <p>✓ Insured Express Global Logistics</p>
+            </div>
+        </div>
+        <div class="text-center pt-8 border-t border-onyx-900 text-[10px] text-stone-600">
+            © 2026 Gold Luxe Haute Joaillerie. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>
